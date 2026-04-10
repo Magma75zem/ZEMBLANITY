@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zemblanity Films — Cinematography</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,300&family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-black: #050505;
+            --text-silver: #E0E0E0;
+            --accent-gray: #404040;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: var(--bg-black); 
+            color: var(--text-silver); 
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Full Screen Hero Video --- */
+        .hero-video {
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+        }
+
+        .video-background {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            opacity: 0.6;
+        }
+        
+        .video-background iframe {
+            width: 100vw; height: 56.25vw; /* Ratio 16:9 */
+            min-height: 100vh; min-width: 177.77vh;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .hero-overlay {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .site-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 400;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .site-tagline {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            opacity: 0.8;
+        }
+
+        /* --- Minimal Navigation --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        nav a {
+            color: var(--text-silver);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Content Sections --- */
+        .content-section {
+            padding: 10rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .statement {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2rem;
+            line-height: 1.4;
+            font-style: italic;
+        }
+
+        footer {
+            padding: 4rem;
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#">Zemblanity</a>
+        <div>
+            <a href="#work" style="margin-right: 2rem;">Work</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero-video">
+        <div class="video-background">
+            <iframe src="https://player.vimeo.com/video/944824332?background=1&autoplay=1&loop=1&byline=0&title=0&muted=1" frameborder="0" allow="autoplay; fullscreen"></iframe>
+        </div>
+        <div class="hero-overlay">
+            <h1 class="site-title">ZEMBLANITY</h1>
+            <p class="site-tagline">FILMS</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <p class="statement">
+            "Exploring the beauty of finding something unpleasant while looking for something else."
+        </p>
+    </section>
+
+    <footer>
+        &copy; 2026 ZEMBLANITY FILMS • OSLO - NYC
+    </footer>
+
+</body>
+</html>
