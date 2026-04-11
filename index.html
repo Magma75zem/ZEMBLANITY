@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zemblanity Films | Studio</title>
     <style>
         /* 1. FUENTE PERSONALIZADA */
@@ -12,25 +13,31 @@
         }
 
         :root {
-            --bg-base: #a1a3a6; /* Gris Humo */
-            --dot-color: #1a1a1a; /* Negro Carbón (Contraste alto) */
+            /* FONDO GRIS Y PUNTOS NEGROS (Base sólida) */
+            --bg-base: #babcbe; 
+            --dot-color: #000000;
             --text-main: #000000;
+
+            /* COLORES DE CONTRASTE (VIBRANTES Y POP) */
+            --accent-pop: #ff007f; /* Rosa Pop Vibrante */
+            /* Alternativas: --accent-pop: #ff5e00; (Naranja) o #ffff00; (Amarillo) */
         }
 
         body {
             margin: 0; padding: 0;
             background-color: var(--bg-base);
-            /* LUNARES GRANDES Y OSCUROS */
-            background-image: radial-gradient(var(--dot-color) 12px, transparent 12px);
-            background-size: 80px 80px;
+            /* LUNARES NEGROS GRANDES Y CON ALTO CONTRASTE */
+            background-image: radial-gradient(var(--dot-color) 15px, transparent 15px);
+            background-size: 90px 90px;
             color: var(--text-main);
-            font-family: 'Hydration', 'Arial Black', sans-serif; /* Fallback potente */
+            /* FALLBACK POTENTE PARA LA TYPO */
+            font-family: 'Hydration', 'Arial Black', sans-serif; 
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        /* --- SECCIÓN INTRO --- */
+        /* --- SECCIÓN INTRO (Vídeo y Título) --- */
         .intro {
             width: 100%;
             height: 90vh;
@@ -39,6 +46,7 @@
             justify-content: center;
             align-items: center;
             text-align: center;
+            padding-top: 5vh;
         }
 
         .video-box {
@@ -46,30 +54,34 @@
             max-width: 800px;
             background: #000;
             border: 15px solid #000;
-            box-shadow: 30px 30px 0px #000;
+            box-shadow: 30px 30px 0px rgba(0,0,0,0.4);
             margin-bottom: 2rem;
+            position: relative;
         }
 
         video { width: 100%; display: block; }
 
+        /* TÍTULO PRINCIPAL EN COLOR POP Y EN INVERSO */
         .main-title {
-            font-size: clamp(3rem, 10vw, 6rem);
+            font-size: clamp(3rem, 10vw, 7rem);
             text-transform: uppercase;
             letter-spacing: -2px;
             margin: 0;
-            /* Inversión de color sutil */
+            /* Inversión cromática: Fondo negro y letra Rosa Pop */
             background: #000;
-            color: var(--bg-base);
-            padding: 0 20px;
+            color: var(--accent-pop);
+            padding: 0 30px;
+            line-height: 1;
+            z-index: 2;
         }
 
-        /* --- MENÚ (Dadaísmo / Angine de Poitrine) --- */
+        /* --- MENÚ DE NAVEGACIÓN (Gráfico y Dadaísta) --- */
         nav {
             width: 65%;
             max-width: 800px;
-            border-top: 4px solid #000;
-            border-bottom: 4px solid #000;
-            padding: 1.5rem 0;
+            border-top: 6px solid #000;
+            border-bottom: 6px solid #000;
+            padding: 1rem 0;
             margin-bottom: 10rem;
         }
 
@@ -85,40 +97,57 @@
             color: #000;
             font-size: 1.5rem;
             text-transform: uppercase;
+            letter-spacing: 2px;
             transition: 0.2s;
+            position: relative;
         }
 
-        /* EFECTO NEGATIVO AL PASAR EL RATÓN */
+        /* EFECTO NEÓN/POP AL PASAR EL RATÓN */
         nav a:hover {
+            color: var(--accent-pop);
             background: #000;
-            color: #fff;
             padding: 0 10px;
+            border-left: 5px solid #fff;
         }
 
-        /* --- SECCIONES DE CONTENIDO --- */
+        /* --- GALERÍA DE CONTENIDO --- */
         .content-area {
             width: 65%;
             max-width: 800px;
             padding-bottom: 15rem;
         }
 
-        .section-label {
-            font-size: 2.5rem;
-            border-bottom: 10px solid #000;
+        .section-header {
+            font-size: 3rem;
+            text-transform: uppercase;
+            color: var(--accent-pop); /* Títulos de galería en Rosa */
+            border-bottom: 15px solid #000;
             display: inline-block;
-            margin-bottom: 3rem;
+            margin-bottom: 4rem;
+            letter-spacing: -2px;
         }
 
-        .placeholder-box {
+        .video-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+        }
+
+        .vimeo-placeholder {
             width: 100%;
             aspect-ratio: 16/9;
-            background: #1a1a1a;
+            background: #000;
+            border: 2px solid #000;
+            color: #444;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #444;
-            border: 1px solid #000;
+            font-family: Arial, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
         }
+
     </style>
 </head>
 <body>
@@ -143,9 +172,10 @@
     </nav>
 
     <section id="videos" class="content-area">
-        <h2 class="section-label">Selected Works</h2>
-        <div class="placeholder-box">
-            [ VIMEO EMBED AREA ]
+        <h2 class="section-header">Selected Works</h2>
+        <div class="video-gallery">
+            <div class="vimeo-placeholder">[ Vimeo Embed Area ]</div>
+            <div class="vimeo-placeholder">[ Vimeo Embed Area ]</div>
         </div>
     </section>
 
