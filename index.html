@@ -5,121 +5,177 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zemblanity Films | Studio</title>
     <style>
+        /* 1. FUENTE PERSONALIZADA */
         @font-face {
             font-family: 'Hydration';
             src: url('Hydration-nAa7O.ttf') format('truetype');
+            font-weight: normal;
         }
 
         :root {
+            /* FONDO GRIS CEMENTO Y LUNARES NEGROS */
             --bg-base: #babcbe; 
             --dot-color: #000000;
-            --text-color: #ff007f;
-            --shadow-color: #1a1a1a;
+            
+            /* PALETA ULTRA-POP ZEMBLANITY */
+            --text-color: #ff007f; /* Rosa Pop Vibrante */
+            --pop-outline: #ffff00; /* Amarillo Ácido (Vibración) */
+            --shadow-solid: #1a1a1a; /* Negro Carbón (Contraste) */
         }
 
         body {
             margin: 0; padding: 0;
             background-color: var(--bg-base);
+            /* LUNARES NEGROS GRANDES Y CON ALTO CONTRASTE */
             background-image: radial-gradient(var(--dot-color) 15px, transparent 15px);
-            background-size: 80px 80px;
-            font-family: 'Hydration', sans-serif;
-            /* Centrado total del body */
+            background-size: 90px 90px;
+            /* FALLBACK POTENTE PARA LA TYPO */
+            font-family: 'Hydration', 'Arial Black', sans-serif; 
             display: flex;
             flex-direction: column;
-            align-items: center; 
+            align-items: center;
+        }
+
+        /* --- SECCIÓN INTRO (Vídeo y Título) --- */
+        .intro {
+            width: 100%;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
+            padding-top: 5vh;
         }
 
-        /* VÍDEO */
+        /* REENMARCADO DEL VÍDEO A FORMATO ANAMÓRFICO 2.39:1 */
         .video-box {
-            width: 75%;
-            max-width: 900px;
-            aspect-ratio: 2.39/1;
-            background: #000;
-            border: 12px solid #000;
-            box-shadow: 25px 25px 0px rgba(0,0,0,0.4);
+            width: 65%;
+            max-width: 800px;
+            aspect-ratio: 2.39/1; /* Look cinematográfico */
             overflow: hidden;
-            margin: 50px auto 30px auto; /* Forzado al centro */
+            background: #000;
+            border: 15px solid #000;
+            box-shadow: 30px 30px 0px rgba(0,0,0,0.4);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        video { width: 100%; height: 100%; object-fit: cover; }
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-        /* TÍTULO */
+        /* TÍTULO PRINCIPAL GIGANTE CON TRIPLE SOMBRA */
         .main-title {
-            font-size: clamp(3rem, 9vw, 6.5rem);
+            font-size: clamp(3rem, 10vw, 7rem);
             text-transform: uppercase;
-            color: var(--text-color);
-            text-shadow: 10px 10px 0px var(--shadow-color);
-            margin: 0 auto 40px auto;
-            display: block;
-            width: 100%; /* Ocupa todo el ancho para que el texto se centre */
+            letter-spacing: -2px;
+            margin: 0;
+            line-height: 1;
+            color: var(--text-color); /* Rosa Pop */
+            
+            /* EFECTO TRIPLE SOMBRA:
+               1. Amarillo sutil para vibrar (1px)
+               2. Negro sólido para volumen (10px) */
+            text-shadow: 
+                2px 2px 0px var(--pop-outline), /* Sombra Amarilla */
+                10px 10px 0px var(--shadow-solid); /* Sombra Negra */
+            z-index: 2;
         }
 
-        /* NAVEGACIÓN - ESTRUCTURA RÍGIDA */
+        /* --- MENÚ DE NAVEGACIÓN (Centrado Universal) --- */
         nav {
-            width: 100%; /* Que el nav ocupe todo el ancho de la pantalla */
+            width: 100%;
             border-top: 6px solid #000;
             border-bottom: 6px solid #000;
-            padding: 25px 0;
-            margin-bottom: 60px;
-            background: transparent;
+            padding: 2rem 0;
+            margin-bottom: 10rem;
         }
 
         nav ul {
+            display: flex;
+            justify-content: center; /* Centrado absoluto */
+            gap: 4rem; /* Separación amplia */
             list-style: none;
-            padding: 0;
-            margin: 0 auto; /* Clave para centrar el bloque de la lista */
-            display: table; /* Cambiamos Flex por Table para forzar comportamiento de bloque centrado */
-            border-spacing: 40px 0; /* Esto crea el espacio entre los botones */
-        }
-
-        nav ul li {
-            display: table-cell; /* Se comportan como celdas de una tabla centrada */
-            vertical-align: middle;
+            padding: 0; margin: 0;
+            flex-wrap: wrap; /* Ajuste para móviles */
         }
 
         nav a {
             text-decoration: none;
-            font-size: 1.8rem;
+            font-size: 1.8rem; /* Tamaño intermedio para menú */
             text-transform: uppercase;
-            color: var(--text-color);
-            text-shadow: 5px 5px 0px var(--shadow-color);
-            white-space: nowrap; /* Evita que el texto se rompa en dos líneas */
+            letter-spacing: 2px;
+            transition: 0.2s;
+            color: var(--text-color); /* Rosa Pop */
+            
+            /* EFECTO TRIPLE SOMBRA PARA EL MENÚ (Proporcional) */
+            text-shadow: 
+                1px 1px 0px var(--pop-outline), /* Amarillo más fino */
+                6px 6px 0px var(--shadow-solid); /* Negro proporcional */
         }
 
-        /* SECCIÓN TRABAJOS */
+        /* EFECTO INTERACTIVO AL PASAR EL RATÓN (Dadaísmo) */
+        nav a:hover {
+            color: var(--pop-outline); /* Letra amarilla */
+            /* Inversión cromática de sombras */
+            text-shadow: 
+                3px 3px 0px var(--text-color), /* Rosa */
+                6px 6px 0px #fff; /* Blanco */
+            transform: scale(1.05);
+        }
+
+        /* --- GALERÍA DE CONTENIDO --- */
+        .content-area {
+            width: 65%;
+            max-width: 800px;
+            padding-bottom: 15rem;
+        }
+
         .section-header {
-            font-size: 2.5rem;
+            font-size: 2.5rem; /* Tamaño más pequeño para subtítulos */
             text-transform: uppercase;
-            color: var(--text-color);
-            text-shadow: 6px 6px 0px var(--shadow-color);
-            border-bottom: 6px solid #000;
             display: inline-block;
-            margin-bottom: 100px;
+            margin-bottom: 4rem;
+            letter-spacing: -2px;
+            color: var(--text-color); /* Rosa Pop */
+            
+            /* EFECTO TRIPLE SOMBRA UNIFICADO */
+            text-shadow: 
+                2px 2px 0px var(--pop-outline), /* Amarillo */
+                8px 8px 0px var(--shadow-solid); /* Negro */
         }
 
     </style>
 </head>
 <body>
 
-    <div class="video-box">
-        <video autoplay muted loop playsinline>
-            <source src="zem films long.mov" type="video/quicktime">
-        </video>
-    </div>
-
-    <h1 class="main-title">ZEMBLANITY FILMS</h1>
+    <section class="intro">
+        <div class="video-box">
+            <video autoplay muted loop playsinline>
+                <source src="zem films long.mov" type="video/quicktime">
+                Tu navegador no soporta vídeo.
+            </video>
+        </div>
+        <h1 class="main-title">ZEMBLANITY FILMS</h1>
+    </section>
 
     <nav>
         <ul>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Videos</a></li>
-            <li><a href="#">Photos</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#photos">Photos</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
-    <h2 class="section-header">Selected Works</h2>
+    <section id="videos" class="content-area">
+        <h2 class="section-header">Selected Works</h2>
+    </section>
 
 </body>
 </html>
