@@ -3,120 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zemblanity Films | Studio</title>
+    <title>Zemblanity Films - Studio</title>
     <style>
-        /* 1. FUENTE PERSONALIZADA */
         @font-face {
             font-family: 'Hydration';
             src: url('Hydration-nAa7O.ttf') format('truetype');
-            font-weight: normal;
-        }
-
-        :root {
-            /* FONDO GRIS Y LUNARES NEGROS */
-            --bg-base: #babcbe; 
-            --dot-color: #000000;
-            
-            /* PALETA DE TEXTO UNIFICADA (Estilo tus ejemplos) */
-            --text-color: #ff007f; /* Rosa Pop Vibrante */
-            --mostaza: #FFCE1B;    /* Tu color mostaza exacto */
-            --shadow-solid: #1a1a1a; /* Negro Carbón */
         }
 
         body {
-            margin: 0; padding: 0;
-            background-color: var(--bg-base);
-            /* LUNARES NEGROS GRANDES Y CON ALTO CONTRASTE */
-            background-image: radial-gradient(var(--dot-color) 15px, transparent 15px);
-            background-size: 90px 90px;
-            /* FALLBACK POTENTE PARA LA TYPO */
-            font-family: 'Hydration', 'Arial Black', sans-serif; 
+            margin: 0;
+            padding: 0;
+            background-color: #b0b3b5;
+            background-image: radial-gradient(circle, #000 20%, transparent 20%);
+            background-size: 60px 60px;
+            font-family: 'Hydration', sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
+            min-height: 100vh;
         }
 
-        /* VÍDEO FORMATO CINE (2.39:1) */
+        /* MARCO AJUSTADO AL ANCHO DEL TEXTO */
         .video-box {
-            width: 70%;
-            max-width: 850px;
-            aspect-ratio: 2.39/1;
+            margin-top: 50px;
+            width: 580px; /* Ancho fijo para que coincida con el título */
+            aspect-ratio: 16 / 9;
+            background-color: black;
+            box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.4);
             overflow: hidden;
-            background: #000;
-            border: 15px solid #000;
-            box-shadow: 25px 25px 0px rgba(0,0,0,0.4);
-            margin-top: 5vh;
-            margin-bottom: 2rem;
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
         }
 
-        video { width: 100%; height: 100%; object-fit: cover; }
-
-        /* TÍTULO PRINCIPAL CON "EFECTO SERIGRAFÍA DESPLAZADA" (Estilo tus ejemplos) */
-        .main-title {
-            font-size: clamp(3rem, 10vw, 7rem);
-            text-transform: uppercase;
-            letter-spacing: -2px;
-            margin: 0;
-            line-height: 1;
-            color: var(--text-color); /* Rosa Pop */
-            
-            /* TRIPLE CAPA PSICODÉLICA (Clave del look):
-               1. Negro sólido pegado (3px) -> Como en image_7.png
-               2. El bloque Mostaza #FFCE1B (12px) -> Como en image_6.png
-            */
-            text-shadow: 
-                3px 3px 0px var(--shadow-solid), /* Borde Negro */
-                12px 12px 0px var(--mostaza); /* Sándwich Mostaza */
-            z-index: 2;
-        }
-
-        /* NAVEGACIÓN CENTRADA (Técnica de Tabla Blindada) */
-        nav {
+        .video-box video {
             width: 100%;
-            border-top: 6px solid #000;
-            border-bottom: 6px solid #000;
-            padding: 2rem 0;
-            margin-bottom: 10rem;
+            height: 100%;
+            object-fit: cover;
         }
 
-        nav ul {
-            display: table;
-            margin: 0 auto;
-            border-spacing: 4rem 0; /* Separación amplia */
-            list-style: none;
-            padding: 0;
+        /* TYPO CORREGIDA Y CON SOMBRA MOSTAZA */
+        .main-title {
+            color: #ff00ff;
+            font-size: 4.5rem;
+            text-align: center;
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px; /* Espaciado positivo para que no mude */
+            text-shadow: 5px 5px 0px #FFCE1B;
+            -webkit-text-stroke: 1.5px black;
+            line-height: 1;
         }
 
-        nav ul li { display: table-cell; vertical-align: middle; }
+        /* MENÚ SOBRE BLOQUE MOSTAZA */
+        .menu-container {
+            width: 100%;
+            border-top: 5px solid black;
+            border-bottom: 5px solid black;
+            background-color: #FFCE1B;
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 20px 0;
+        }
 
-        nav a {
+        .menu-container a {
             text-decoration: none;
-            font-size: 1.8rem;
+            color: #ff00ff;
+            font-weight: bold;
+            font-size: 1.2rem;
             text-transform: uppercase;
-            color: var(--text-color); /* Rosa Pop */
-            transition: 0.1s;
-            position: relative;
-            
-            /* APLICAMOS EL MISMO ESTILO QUE AL TÍTULO (Proporcional) */
-            text-shadow: 
-                2px 2px 0px var(--shadow-solid), /* Negro */
-                7px 7px 0px var(--mostaza); /* Mostaza */
+            text-shadow: 2px 2px 0px black;
         }
 
-        /* SECCIÓN GALERÍA */
         .selected-works {
-            font-size: 2.5rem;
-            text-transform: uppercase;
-            color: var(--text-color); /* Rosa Pop */
-            display: inline-block;
-            margin-bottom: 4rem;
-            letter-spacing: -2px;
-            text-shadow: 
-                3px 3px 0px var(--shadow-solid), /* Negro */
-                8px 8px 0px var(--mostaza); /* Mostaza */
+            color: #ff00ff;
+            font-size: 1.5rem;
+            margin-top: 40px;
+            text-shadow: 3px 3px 0px #FFCE1B;
+            -webkit-text-stroke: 1px black;
+            margin-bottom: 50px;
         }
 
     </style>
@@ -126,22 +93,19 @@
     <div class="video-box">
         <video autoplay muted loop playsinline>
             <source src="video.mp4" type="video/mp4">
-            Tu navegador no soporta vídeo.
         </video>
     </div>
 
     <h1 class="main-title">ZEMBLANITY FILMS</h1>
 
-    <nav>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#videos">Videos</a></li>
-            <li><a href="#photos">Photos</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <div class="menu-container">
+        <a href="#">About</a>
+        <a href="#">Videos</a>
+        <a href="#">Photos</a>
+        <a href="#">Contact</a>
+    </div>
 
-    <h2 class="selected-works">Selected Works</h2>
+    <div class="selected-works">SELECTED WORKS</div>
 
 </body>
 </html>
