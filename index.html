@@ -5,36 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zemblanity Films | Studio</title>
     <style>
-        /* 1. FUENTE PERSONALIZADA */
         @font-face {
             font-family: 'Hydration';
             src: url('Hydration-nAa7O.ttf') format('truetype');
-            font-weight: normal;
         }
 
         :root {
             --bg-base: #babcbe; 
             --dot-color: #000000;
-            --text-color: #ff007f;   /* Rosa Pop */
-            --pop-vibe: #ffff00;    /* Amarillo Neón */
-            --shadow-solid: #1a1a1a; /* Negro Carbón */
+            --text-color: #ff007f;   /* Rosa */
+            --mostaza: #FFCE1B;      /* Tu mostaza exacto */
+            --shadow-black: #000000; /* Negro puro para máximo contraste */
         }
 
         body {
             margin: 0; padding: 0;
             background-color: var(--bg-base);
-            /* LUNARES NEGROS CON ALTO CONTRASTE */
             background-image: radial-gradient(var(--dot-color) 15px, transparent 15px);
             background-size: 80px 80px;
-            font-family: 'Hydration', 'Arial Black', sans-serif; 
+            font-family: 'Hydration', sans-serif;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            min-height: 100vh;
         }
 
-        /* --- CONTENEDOR DE VÍDEO (FORMATO CINE 2.39:1) --- */
         .video-box {
             width: 75%;
             max-width: 900px;
@@ -42,33 +37,30 @@
             background: #000;
             border: 12px solid #000;
             box-shadow: 25px 25px 0px rgba(0,0,0,0.4);
-            overflow: hidden;
             margin-top: 50px;
             margin-bottom: 20px;
+            overflow: hidden;
         }
 
-        video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+        video { width: 100%; height: 100%; object-fit: cover; }
 
-        /* --- TÍTULO PRINCIPAL CON SOMBRA TRIPLE --- */
+        /* --- TRUCO DE DIFERENCIACIÓN --- */
         .main-title {
             font-size: clamp(3rem, 9vw, 6.5rem);
             text-transform: uppercase;
             color: var(--text-color);
             margin: 0 auto 40px auto;
             line-height: 0.9;
-            letter-spacing: -2px;
-            /* EFECTO SÁNDWICH: El amarillo se desplaza lo suficiente para asomar del negro */
+            /* 1. Creamos un borde mostaza en todas direcciones (1px)
+               2. Proyectamos el bloque mostaza (5px)
+               3. Proyectamos el bloque negro (12px)
+            */
             text-shadow: 
-                4px 4px 0px var(--pop-vibe),   /* Capa Amarilla 1 */
-                7px 7px 0px var(--pop-vibe),   /* Capa Amarilla 2 (Engrosa el borde) */
-                15px 15px 0px var(--shadow-solid); /* Bloque Negro final */
+                1px 1px 0px var(--mostaza), -1px -1px 0px var(--mostaza), 1px -1px 0px var(--mostaza), -1px 1px 0px var(--mostaza),
+                5px 5px 0px var(--mostaza), 
+                12px 12px 0px var(--shadow-black);
         }
 
-        /* --- NAVEGACIÓN (CENTRADO FORZADO MEDIANTE TABLA) --- */
         nav {
             width: 100%;
             border-top: 6px solid #000;
@@ -78,51 +70,35 @@
         }
 
         nav ul {
-            display: table; /* Forzamos comportamiento de tabla para centrado infalible */
+            display: table;
             margin: 0 auto;
-            border-spacing: 45px 0; /* Espacio horizontal entre botones */
+            border-spacing: 45px 0;
             list-style: none;
             padding: 0;
         }
 
-        nav ul li {
-            display: table-cell;
-            vertical-align: middle;
-        }
+        nav ul li { display: table-cell; vertical-align: middle; }
 
         nav a {
             text-decoration: none;
             font-size: 1.8rem;
             text-transform: uppercase;
             color: var(--text-color);
-            transition: transform 0.1s ease-in-out;
-            display: inline-block;
-            /* Sombra triple proporcional al tamaño del menú */
+            /* Aplicamos la misma técnica de borde para que se lea */
             text-shadow: 
-                2px 2px 0px var(--pop-vibe), 
-                4px 4px 0px var(--pop-vibe),
-                8px 8px 0px var(--shadow-solid);
+                1px 1px 0px var(--mostaza), -1px -1px 0px var(--mostaza),
+                3px 3px 0px var(--mostaza), 
+                7px 7px 0px var(--shadow-black);
         }
 
-        nav a:hover {
-            transform: scale(1.1) rotate(-2deg);
-            color: var(--pop-vibe);
-            text-shadow: 
-                2px 2px 0px var(--text-color), 
-                8px 8px 0px var(--shadow-solid);
-        }
-
-        /* --- SECCIÓN TRABAJOS --- */
         .section-header {
             font-size: 2.5rem;
             text-transform: uppercase;
             color: var(--text-color);
-            margin-bottom: 100px;
-            display: inline-block;
             border-bottom: 6px solid #000;
             text-shadow: 
-                3px 3px 0px var(--pop-vibe), 
-                10px 10px 0px var(--shadow-solid);
+                2px 2px 0px var(--mostaza), 
+                8px 8px 0px var(--shadow-black);
         }
 
     </style>
@@ -132,7 +108,6 @@
     <div class="video-box">
         <video autoplay muted loop playsinline>
             <source src="zem films long.mov" type="video/quicktime">
-            <source src="zem films long.mp4" type="video/mp4">
         </video>
     </div>
 
@@ -140,10 +115,10 @@
 
     <nav>
         <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#videos">Videos</a></li>
-            <li><a href="#photos">Photos</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Videos</a></li>
+            <li><a href="#">Photos</a></li>
+            <li><a href="#">Contact</a></li>
         </ul>
     </nav>
 
