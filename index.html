@@ -3,82 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zemblanity Films - RESTORED</title>
+    <title>Zemblanity Films</title>
     <style>
-        /* 1. RESTAURAR LA TIPOGRAFÍA PERSONALIZADA */
+        /* 1. CARGA DE FUENTE REVISADA */
         @font-face {
             font-family: 'Hydration';
             src: url('Hydration-nAa7O.ttf') format('truetype');
-            font-weight: normal;
-            font-style: normal;
         }
 
-        /* 2. FONDO DE LUNARES */
         body {
             margin: 0;
             padding: 0;
-            background-color: #b0b3b5; /* Gris base */
+            background-color: #b0b3b5;
             background-image: radial-gradient(circle, #000 20%, transparent 20%);
-            background-size: 60px 60px; /* Tamaño de los lunares */
-            /* ¡Importante: Usar Hydration aquí! */
-            font-family: 'Hydration', 'Helvetica', sans-serif; 
-            display: grid;
-            grid-template-columns: 1fr;
-            justify-items: center;
-            align-items: start;
+            background-size: 60px 60px;
+            font-family: 'Hydration', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             min-height: 100vh;
         }
 
-        /* 3. EL MARCO DEL VÍDEO CON SUPER-ZOOM (Para enmarcar al neón) */
+        /* 2. EL CONTENEDOR DE VÍDEO (Sin zoom, solo soporte) */
         .video-box {
-            grid-column: 1 / -1;
             margin-top: 50px;
-            /* Mantenemos un ancho generoso */
-            width: clamp(350px, 65%, 700px); 
-            aspect-ratio: 2.35 / 1; /* Formato cine anamórfico */
+            width: clamp(320px, 80%, 750px); /* Un poco más grande para lucir el edit */
             background-color: black;
             box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.4);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden; /* ¡Clave para el zoom! */
-            border: none;
+            line-height: 0; /* Elimina espacios extraños abajo */
+            overflow: hidden;
         }
 
-        /* ¡Aquí está el truco de precisión! */
         .video-box video {
-            width: 130%; /* ¡HACEMOS UN ZOOM DEL 130%! */
-            height: 130%; /* Obliga al vídeo a recortar sus bordes */
-            object-fit: cover; /* Asegura que el neón se vea nítido */
-            /* Si el neón está muy alto, ajusta este valor (ej: 40%) */
-            object-position: 50% 50%; /* Centrado perfecto */
+            width: 100%;
+            height: auto;
+            display: block;
         }
 
-        /* 4. TÍTULO PRINCIPAL ROSA (Tipografía Hydration) */
+        /* 3. TÍTULO CON TYPO ESTABLE */
         .main-title {
-            color: #ff00ff; /* Rosa neón */
-            font-size: clamp(2rem, 8vw, 5rem);
+            color: #ff00ff;
+            font-size: clamp(2.5rem, 7vw, 5rem);
             text-align: center;
-            margin: 10px 0;
+            margin: 25px 0;
             text-transform: uppercase;
-            letter-spacing: -2px;
-            /* Sombra mostaza */
-            text-shadow: 4px 4px 0px #FFCE1B;
-            -webkit-text-stroke: 1px black;
+            letter-spacing: 1px; /* Espaciado neutro para evitar que "mute" */
+            text-shadow: 5px 5px 0px #FFCE1B;
+            -webkit-text-stroke: 1.5px black;
+            line-height: 1.1;
         }
 
-        /* 5. CONTENEDOR DEL MENÚ (Hydration + Mostaza) */
+        /* 4. MENÚ MOSTAZA */
         .menu-container {
             width: 100%;
-            border-top: 4px solid black;
-            border-bottom: 4px solid black;
-            background-color: #FFCE1B; /* Bloque Mostaza */
-            margin: 20px 0;
+            border-top: 5px solid black;
+            border-bottom: 5px solid black;
+            background-color: #FFCE1B;
             padding: 15px 0;
             display: flex;
             justify-content: center;
-            gap: 30px;
-            box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+            gap: clamp(15px, 5vw, 40px);
         }
 
         .menu-container a {
@@ -88,21 +72,22 @@
             font-size: 1.2rem;
             text-transform: uppercase;
             text-shadow: 2px 2px 0px black;
-            transition: transform 0.2s;
+            transition: 0.2s;
         }
 
         .menu-container a:hover {
-            transform: scale(1.1) rotate(-2deg);
+            color: white;
+            transform: scale(1.1);
         }
 
-        /* 6. TEXTO SECUNDARIO (Hydration) */
+        /* 5. PIE DE PÁGINA */
         .selected-works {
             color: #ff00ff;
             font-size: 1.5rem;
-            text-transform: uppercase;
             margin-top: 40px;
             text-shadow: 3px 3px 0px #FFCE1B;
-            -webkit-text-stroke: 0.5px black;
+            -webkit-text-stroke: 1px black;
+            margin-bottom: 50px;
         }
 
     </style>
@@ -119,10 +104,10 @@
     <h1 class="main-title">ZEMBLANITY FILMS</h1>
 
     <div class="menu-container">
-        <a href="#about">About</a>
-        <a href="#videos">Videos</a>
-        <a href="#photos">Photos</a>
-        <a href="#contact">Contact</a>
+        <a href="#">About</a>
+        <a href="#">Videos</a>
+        <a href="#">Photos</a>
+        <a href="#">Contact</a>
     </div>
 
     <div class="selected-works">SELECTED WORKS</div>
