@@ -1,85 +1,57 @@
-<style>
-    @font-face {
-        font-family: 'Hydration';
-        src: url('Hydration-nAa7O.ttf') format('truetype');
-    }
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Zemblanity Films</title>
+    <style>
+        @font-face {
+            font-family: 'Hydration';
+            src: url('Hydration-nAa7O.ttf') format('truetype');
+        }
 
-    :root {
-        /* Color de fondo estilo Toiletpaper (puedes probar #f4cfdf para rosa o #a0d2eb para azul) */
-        --bg-color: #f4cfdf; 
-        --dot-color: rgba(0, 0, 0, 0.1);
-        --text-color: #000000;
-    }
+        body {
+            margin: 0;
+            /* Fondo rosa chicle saturado estilo Toiletpaper */
+            background-color: #f4cfdf; 
+            background-image: radial-gradient(rgba(0,0,0,0.15) 3px, transparent 3px);
+            background-size: 50px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
 
-    body {
-        margin: 0;
-        background-color: var(--bg-color);
-        /* Patrón Polka Dots saturado */
-        background-image: radial-gradient(var(--dot-color) 2px, transparent 2px);
-        background-size: 40px 40px;
-        font-family: 'Hydration', sans-serif;
-        color: var(--text-color);
-        overflow-x: hidden;
-    }
+        .video-frame {
+            position: relative;
+            width: 85%;
+            max-width: 900px;
+            border: 15px solid #000;
+            box-shadow: 40px 40px 0px #000;
+            background: #000;
+        }
 
-    /* Contenedor del vídeo: El "objeto" central */
-    .hero {
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-    }
+        video { width: 100%; display: block; }
 
-    .video-frame {
-        position: relative;
-        width: 90%;
-        max-width: 1000px;
-        /* Marco negro grueso estilo editorial */
-        border: 12px solid #000;
-        background-color: #000;
-        box-shadow: 30px 30px 0px #000; /* Sombra sólida, no difuminada */
-        line-height: 0;
-    }
-
-    video {
-        width: 100%;
-        height: auto;
-    }
-
-    /* Texto desubicado como en el Dadaísmo */
-    .floating-text {
-        position: absolute;
-        font-size: clamp(2rem, 8vw, 6rem);
-        text-transform: uppercase;
-        z-index: 10;
-        pointer-events: none;
-    }
-
-    .title-1 { top: 10%; left: 5%; transform: rotate(-5deg); color: #fff; mix-blend-mode: difference; }
-    .title-2 { bottom: 5%; right: 5%; transform: rotate(2deg); background: #000; color: #fff; padding: 0 10px; }
-
-</style>
-
+        .title {
+            font-family: 'Hydration', sans-serif;
+            font-size: clamp(3rem, 10vw, 9rem);
+            color: #fff;
+            mix-blend-mode: difference;
+            position: absolute;
+            top: 5%;
+            z-index: 2;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
 <body>
-
-    <section class="hero">
-        <div class="floating-text title-1">ZEMBLANITY</div>
-        
-        <div class="video-frame">
-            <video autoplay muted loop playsinline>
-                <source src="zem films long.mov" type="video/quicktime">
-            </video>
-        </div>
-
-        <div class="floating-text title-2">FILMS</div>
-    </section>
-
-    <div style="height: 50vh; display: flex; align-items: center; justify-content: center;">
-        <p style="font-size: 1.5rem; letter-spacing: 5px; text-align: center; max-width: 600px;">
-            VISUAL CONUNDRUMS / SURREALIST NARRATIVES
-        </p>
+    <h1 class="title">ZEMBLANITY</h1>
+    <div class="video-frame">
+        <video autoplay muted loop playsinline>
+            <source src="zem films long.mov" type="video/quicktime">
+        </video>
     </div>
-
 </body>
+</html>
