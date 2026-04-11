@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zemblanity Films</title>
+    <title>Zemblanity Films - Studio</title>
     <style>
         /* 1. CARGA DE FUENTE REVISADA */
         @font-face {
@@ -13,11 +13,11 @@
             font-style: normal;
         }
 
-        /* 2. CONFIGURACIÓN DEL FONDO Y CUERPO */
+        /* 2. CONFIGURACIÓN DEL FONDO Y CUERPO (La base de la izquierda) */
         body {
             margin: 0;
             padding: 0;
-            background-color: #b0b3b5; /* Gris base */
+            background-color: #b0b3b5; /* Gris base de la izquierda */
             background-image: radial-gradient(circle, #000 20%, transparent 20%);
             background-size: 60px 60px; /* Tamaño de los lunares */
             font-family: 'Hydration', sans-serif;
@@ -25,51 +25,57 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            color: #ff00ff; /* Rosa por defecto para textos */
+            color: #ff00ff; /* Rosa por defecto */
         }
 
-        /* 3. EL CONTENEDOR DE VÍDEO (Estilo marco negro) */
+        /* 3. EL MARCO DE VÍDEO (El tamaño que queríamos de la izquierda, pero con vídeo) */
         .video-box {
+            grid-column: 1 / -1;
             margin-top: 50px;
-            width: clamp(320px, 80%, 750px); /* Ancho responsivo */
-            aspect-ratio: 16 / 9; /* Proporción estándar */
+            /* Usamos el ancho responsivo pero controlado de la izquierda */
+            width: clamp(320px, 80%, 750px);
+            aspect-ratio: 16 / 9; /* Mantiene la proporción anamórfica exacta */
             background-color: black;
-            box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.4);
+            box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.4); /* La sombra mostaza ya la definimos abajo */
             overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
+            line-height: 0; /* Elimina espacios extraños abajo */
         }
 
+        /* ¡Este es tu video nuevo de DaVinci! */
         .video-box video {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
         }
 
-        /* 4. TÍTULO PRINCIPAL CORREGIDO (Sin solapamiento) */
+        /* 4. TÍTULO PRINCIPAL (Con sombra mostaza de la izquierda) */
         .main-title {
             color: #ff00ff; /* Rosa neón */
             font-size: clamp(2.5rem, 7vw, 5rem); /* Tamaño responsivo */
             text-align: center;
             margin: 25px 0;
             text-transform: uppercase;
-            letter-spacing: 0.05em; /* Aumentado para evitar que las letras se toquen */
-            text-shadow: 5px 5px 0px #FFCE1B; /* Sombra mostaza */
+            letter-spacing: 0.05em; /* Aumentado para legibilidad */
+            text-shadow: 5px 5px 0px #FFCE1B; /* ¡SOMBRA MOSTAZA CLAVE! */
             -webkit-text-stroke: 1.5px black; /* Borde negro para definición */
-            line-height: 1.2; /* Espaciado entre líneas para legibilidad */
+            line-height: 1.1; /* Espaciado entre líneas */
         }
 
-        /* 5. MENÚ MOSTAZA CORREGIDO */
+        /* 5. CONTENEDOR DEL MENÚ (Hydration + Mostaza de la izquierda) */
         .menu-container {
             width: 100%;
             border-top: 5px solid black;
             border-bottom: 5px solid black;
-            background-color: #FFCE1B; /* Bloque Mostaza */
+            background-color: #FFCE1B; /* ¡FONDO MOSTAZA CLAVE! */
+            margin: 20px 0;
             padding: 15px 0;
             display: flex;
             justify-content: center;
-            gap: clamp(15px, 5vw, 40px); /* Espaciado responsivo entre enlaces */
+            gap: clamp(15px, 5vw, 40px); /* Espaciado responsivo */
         }
 
         .menu-container a {
@@ -78,8 +84,8 @@
             font-weight: bold;
             font-size: clamp(1rem, 3vw, 1.2rem);
             text-transform: uppercase;
-            text-shadow: 2px 2px 0px black; /* Sombra negra para contraste */
-            letter-spacing: 0.1em; /* Espaciado extra para legibilidad en menú */
+            text-shadow: 2px 2px 0px black; /* Sombra negra */
+            letter-spacing: 0.1em; /* Espaciado para legibilidad */
             transition: 0.2s;
         }
 
@@ -88,12 +94,13 @@
             transform: scale(1.1);
         }
 
-        /* 6. PIE DE PÁGINA */
+        /* 6. PIE DE PÁGINA (Con sombra mostaza de la izquierda) */
         .selected-works {
+            color: #ff00ff;
             font-size: clamp(1.2rem, 4vw, 1.5rem);
             text-transform: uppercase;
             margin-top: 40px;
-            text-shadow: 3px 3px 0px #FFCE1B;
+            text-shadow: 3px 3px 0px #FFCE1B; /* ¡SOMBRA MOSTAZA CLAVE! */
             -webkit-text-stroke: 1px black;
             margin-bottom: 50px;
             letter-spacing: 0.05em; /* Ajustado */
