@@ -2,137 +2,135 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zemblanity Films</title>
+    <title>Zemblanity Films | Studio</title>
     <style>
+        /* 1. FUENTE PERSONALIZADA */
         @font-face {
             font-family: 'Hydration';
             src: url('Hydration-nAa7O.ttf') format('truetype');
+            font-weight: normal;
         }
 
         :root {
-            --bg-color: #babcbe; /* Gris cemento suave, no daña la vista */
-            --text-color: #1a1a1a;
-            --accent-pink: #d4b2b7; /* Rosa muted para detalles */
+            --bg-base: #a1a3a6; /* Gris Humo */
+            --dot-color: #1a1a1a; /* Negro Carbón (Contraste alto) */
+            --text-main: #000000;
         }
 
         body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Inter', sans-serif; /* Texto legible */
+            margin: 0; padding: 0;
+            background-color: var(--bg-base);
+            /* LUNARES GRANDES Y OSCUROS */
+            background-image: radial-gradient(var(--dot-color) 12px, transparent 12px);
+            background-size: 80px 80px;
+            color: var(--text-main);
+            font-family: 'Hydration', 'Arial Black', sans-serif; /* Fallback potente */
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        /* --- EFECTO POSITIVO/NEGATIVO (Angine de Poitrine) --- */
-        .split-background {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: radial-gradient(rgba(0,0,0,0.05) 20px, transparent 20px);
-            background-size: 100px 100px;
-            z-index: -1;
-        }
-
-        /* --- SECCIÓN INTRO (Vídeo centrado, no masivo) --- */
-        .intro-section {
+        /* --- SECCIÓN INTRO --- */
+        .intro {
             width: 100%;
-            height: 80vh; /* No ocupa todo para que se vea que hay contenido abajo */
+            height: 90vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding-top: 5vh;
+            text-align: center;
         }
 
-        .video-wrapper {
-            width: 60%; /* Tamaño contenido, no masivo */
+        .video-box {
+            width: 65%;
             max-width: 800px;
-            border: 10px solid #000;
-            box-shadow: 20px 20px 0px #000;
             background: #000;
+            border: 15px solid #000;
+            box-shadow: 30px 30px 0px #000;
+            margin-bottom: 2rem;
         }
 
         video { width: 100%; display: block; }
 
-        .site-title {
-            font-family: 'Hydration', sans-serif;
-            font-size: 4rem;
-            margin-top: 2rem;
-            letter-spacing: -2px;
+        .main-title {
+            font-size: clamp(3rem, 10vw, 6rem);
             text-transform: uppercase;
-        }
-
-        /* --- MENÚ DE NAVEGACIÓN --- */
-        nav {
-            margin: 2rem 0 5rem 0;
-            border-top: 2px solid #000;
-            border-bottom: 2px solid #000;
-            width: 60%;
-            max-width: 800px;
-            padding: 1rem 0;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            padding: 0;
+            letter-spacing: -2px;
             margin: 0;
+            /* Inversión de color sutil */
+            background: #000;
+            color: var(--bg-base);
+            padding: 0 20px;
         }
 
-        nav a {
-            font-family: 'Hydration', sans-serif;
-            text-decoration: none;
-            color: #000;
-            font-size: 1.2rem;
-            transition: all 0.3s;
-        }
-
-        nav a:hover {
-            background-color: #000;
-            color: var(--bg-color); /* Efecto invertido al pasar el ratón */
-            padding: 0 5px;
-        }
-
-        /* --- SECCIÓN CONTENIDO (Vimeo Placeholder) --- */
-        .content-section {
-            width: 60%;
+        /* --- MENÚ (Dadaísmo / Angine de Poitrine) --- */
+        nav {
+            width: 65%;
             max-width: 800px;
+            border-top: 4px solid #000;
+            border-bottom: 4px solid #000;
+            padding: 1.5rem 0;
             margin-bottom: 10rem;
         }
 
-        .vimeo-embed {
-            padding: 56.25% 0 0 0;
-            position: relative;
+        nav ul {
+            display: flex;
+            justify-content: space-between;
+            list-style: none;
+            padding: 0; margin: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #000;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+
+        /* EFECTO NEGATIVO AL PASAR EL RATÓN */
+        nav a:hover {
             background: #000;
-            margin-bottom: 2rem;
+            color: #fff;
+            padding: 0 10px;
+        }
+
+        /* --- SECCIONES DE CONTENIDO --- */
+        .content-area {
+            width: 65%;
+            max-width: 800px;
+            padding-bottom: 15rem;
+        }
+
+        .section-label {
+            font-size: 2.5rem;
+            border-bottom: 10px solid #000;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+
+        .placeholder-box {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
             border: 1px solid #000;
         }
-
-        .section-header {
-            font-family: 'Hydration', sans-serif;
-            font-size: 2rem;
-            border-left: 10px solid #000;
-            padding-left: 1rem;
-            margin-bottom: 2rem;
-        }
-
     </style>
 </head>
 <body>
 
-    <div class="split-background"></div>
-
-    <section class="intro-section">
-        <div class="video-wrapper">
+    <section class="intro">
+        <div class="video-box">
             <video autoplay muted loop playsinline>
                 <source src="zem films long.mov" type="video/quicktime">
+                Tu navegador no soporta vídeo.
             </video>
         </div>
-        <h1 class="site-title">Zemblanity</h1>
+        <h1 class="main-title">ZEMBLANITY</h1>
     </section>
 
     <nav>
@@ -144,10 +142,10 @@
         </ul>
     </nav>
 
-    <section id="videos" class="content-section">
-        <h2 class="section-header">Selected Works</h2>
-        <div class="vimeo-embed">
-            <p style="position:absolute; top:45%; width:100%; text-align:center; color:white;">Vimeo Embed Here</p>
+    <section id="videos" class="content-area">
+        <h2 class="section-label">Selected Works</h2>
+        <div class="placeholder-box">
+            [ VIMEO EMBED AREA ]
         </div>
     </section>
 
