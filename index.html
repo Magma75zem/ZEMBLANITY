@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zemblanity Films - Studio (ARREGLADO)</title>
+    <title>Zemblanity Films - Studio (ARREGLO DEFINITIVO)</title>
     <style>
         /* 1. CARGA DE FUENTE REVISADA */
         @font-face {
@@ -13,7 +13,7 @@
             font-style: normal;
         }
 
-        /* 2. CONFIGURACIÓN DEL FONDO (Gris pop) */
+        /* 2. CONFIGURACIÓN DEL FONDO (Gris pop base) */
         body {
             margin: 0;
             padding: 0;
@@ -25,14 +25,14 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            color: #ff00ff; /* Rosa neón */
+            color: #ff00ff; /* Rosa neón por defecto */
         }
 
-        /* 3. EL CONTENEDOR DE VÍDEO (El tamaño de la izquierda de la captura, pero con vídeo) */
+        /* 3. EL MARCO DE VÍDEO (El tamaño de la captura, pero con vídeo) */
         .video-box {
             grid-column: 1 / -1;
             margin-top: 50px;
-            /* Usamos el ancho controlado de la izquierda de la captura */
+            /* Usamos el ancho controlado y responsivo de la captura */
             width: clamp(320px, 80%, 750px);
             aspect-ratio: 16 / 9; /* Mantiene la proporción anamórfica exacta */
             background-color: black;
@@ -44,15 +44,15 @@
             line-height: 0; /* Elimina espacios extraños abajo */
         }
 
-        /* ¡Este es tu video nuevo de DaVinci! */
+        /* ¡Este es tu video nuevo de DaVinci! SIN ZOOM */
         .video-box video {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: cover; /* Asegura que el neón se vea nítido */
             display: block;
         }
 
-        /* 4. TÍTULO PRINCIPAL (Con sombra mostaza, y SIN solapamiento) */
+        /* 4. TÍTULO PRINCIPAL CORREGIDO (Sin solapamiento, con sombra mostaza) */
         .main-title {
             color: #ff00ff; /* Rosa neón */
             font-size: clamp(2.5rem, 7vw, 5rem); /* Tamaño responsivo */
