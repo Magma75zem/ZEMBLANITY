@@ -3,16 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zemblanity Films</title>
+    <title>Zemblanity Films - RESTORED</title>
     <style>
-        /* CONFIGURACIÓN DEL FONDO DE LUNARES */
+        /* 1. RESTAURAR LA TIPOGRAFÍA PERSONALIZADA */
+        @font-face {
+            font-family: 'Hydration';
+            src: url('Hydration-nAa7O.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* 2. FONDO DE LUNARES */
         body {
             margin: 0;
             padding: 0;
             background-color: #b0b3b5; /* Gris base */
             background-image: radial-gradient(circle, #000 20%, transparent 20%);
             background-size: 60px 60px; /* Tamaño de los lunares */
-            font-family: 'Helvetica', sans-serif;
+            /* ¡Importante: Usar Hydration aquí! */
+            font-family: 'Hydration', 'Helvetica', sans-serif; 
             display: grid;
             grid-template-columns: 1fr;
             justify-items: center;
@@ -20,28 +29,32 @@
             min-height: 100vh;
         }
 
-        /* EL MARCO DEL VÍDEO (Ajustado al Neón) */
+        /* 3. EL MARCO DEL VÍDEO CON SUPER-ZOOM (Para enmarcar al neón) */
         .video-box {
+            grid-column: 1 / -1;
             margin-top: 50px;
-            /* Aquí controlamos lo ajustado que queda el marco */
-            width: clamp(300px, 55%, 600px); 
+            /* Mantenemos un ancho generoso */
+            width: clamp(350px, 65%, 700px); 
             aspect-ratio: 2.35 / 1; /* Formato cine anamórfico */
             background-color: black;
-            box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.3);
+            box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.4);
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
+            overflow: hidden; /* ¡Clave para el zoom! */
             border: none;
         }
 
+        /* ¡Aquí está el truco de precisión! */
         .video-box video {
-            width: 105%; /* Un pelín más grande para eliminar bordes internos */
-            height: 105%;
-            object-fit: cover;
+            width: 130%; /* ¡HACEMOS UN ZOOM DEL 130%! */
+            height: 130%; /* Obliga al vídeo a recortar sus bordes */
+            object-fit: cover; /* Asegura que el neón se vea nítido */
+            /* Si el neón está muy alto, ajusta este valor (ej: 40%) */
+            object-position: 50% 50%; /* Centrado perfecto */
         }
 
-        /* TÍTULO PRINCIPAL ROSA */
+        /* 4. TÍTULO PRINCIPAL ROSA (Tipografía Hydration) */
         .main-title {
             color: #ff00ff; /* Rosa neón */
             font-size: clamp(2rem, 8vw, 5rem);
@@ -49,12 +62,12 @@
             margin: 10px 0;
             text-transform: uppercase;
             letter-spacing: -2px;
-            /* Sombra mostaza para el punch visual */
+            /* Sombra mostaza */
             text-shadow: 4px 4px 0px #FFCE1B;
             -webkit-text-stroke: 1px black;
         }
 
-        /* CONTENEDOR DEL MENÚ (Líneas negras y mostaza) */
+        /* 5. CONTENEDOR DEL MENÚ (Hydration + Mostaza) */
         .menu-container {
             width: 100%;
             border-top: 4px solid black;
@@ -82,7 +95,7 @@
             transform: scale(1.1) rotate(-2deg);
         }
 
-        /* TEXTO SECUNDARIO */
+        /* 6. TEXTO SECUNDARIO (Hydration) */
         .selected-works {
             color: #ff00ff;
             font-size: 1.5rem;
