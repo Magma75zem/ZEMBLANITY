@@ -139,42 +139,36 @@
                 Waiting for your draft to make it perfect.
             </p>
         </div>
-    <section id="about" style="display: flex; flex-direction: column; align-items: center; padding: 120px 20px;">
-    <h2 class="selected-works" style="margin-bottom: 3rem;">About</h2>
-    
-    <div style="max-width: 750px; background: rgba(0,0,0,0.95); padding: 60px; border: 5px solid var(--mostaza); box-shadow: 20px 20px 0px rgba(0,0,0,0.5);">
-        
-        <p style="font-family: 'Hydration', sans-serif; color: var(--mostaza); font-size: 2.2rem; margin: 0; text-transform: uppercase; letter-spacing: 2px;">
-            Zemblanity
-        </p>
-        <p style="font-family: 'Arial', sans-serif; color: #777; font-style: italic; font-size: 1.1rem; margin-bottom: 40px; border-bottom: 2px solid #222; padding-bottom: 20px;">
-            "The inexorability of unfortunate discoveries."
-        </p>
-
-        <div style="font-family: 'Arial', sans-serif; color: white; line-height: 1.8; font-size: 1.2rem; letter-spacing: 0.5px;">
-            <p style="margin-bottom: 25px;">
-                Once you accept this, everything else becomes <strong>banal and unimportant</strong>. Everything you know can vanish in seconds, and you are powerless to stop it.
-            </p>
+   <section id="about" style="display: flex; flex-direction: column; align-items: center; padding: 100px 20px;">
+        <div style="max-width: 750px; background: rgba(0,0,0,0.95); padding: 50px; border: 5px solid #FFCE1B; box-shadow: 20px 20px 0px rgba(0,0,0,0.5);">
             
-            <p style="margin-bottom: 25px; border-left: 4px solid var(--text-color); padding-left: 20px; color: #ccc;">
-                Rooted in <em>Dadaism, Surrealism, Pop Art, Op Art</em>, and the <em>Cremaster Cycle</em>, our mission is to trap the spectator. We aim to create a bond where you cannot separate yourself from the screen.
+            <p style="color: #FFCE1B; font-size: 2.2rem; margin: 0; letter-spacing: 2px;">ZEMBLANITY</p>
+            <p style="font-family: Arial, sans-serif; color: #777; font-style: italic; font-size: 1.1rem; margin-bottom: 30px; border-bottom: 2px solid #222; padding-bottom: 15px;">
+                "The inexorability of unfortunate discoveries."
             </p>
 
-            <p style="color: var(--mostaza); font-weight: bold; text-transform: uppercase; font-size: 1.3rem; margin: 0;">
-                To watch without understanding, and to be unable to stop watching.
-            </p>
+            <div style="font-family: Arial, sans-serif; color: white; line-height: 1.8; font-size: 1.2rem;">
+                <p>Once you accept this, everything else becomes <strong>banal and unimportant</strong>. Everything you know can vanish in seconds, and you are powerless to stop it.</p>
+                
+                <p style="border-left: 4px solid #ff007f; padding-left: 20px; margin: 25px 0; color: #ccc;">
+                    Rooted in <em>Dadaism, Surrealism, Pop Art, Op Art</em>, and the <em>Cremaster Cycle</em>, our mission is to trap the spectator. We aim to create a bond where you cannot separate yourself from the screen.
+                </p>
+
+                <p style="color: #FFCE1B; font-weight: bold; text-transform: uppercase; font-size: 1.3rem;">
+                    To watch without understanding, and to be unable to stop watching.
+                </p>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
     <script>
-        document.querySelectorAll('nav a').forEach(link => {
-            link.onclick = function(e) {
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetSection = document.querySelector(targetId);
-                targetSection.scrollIntoView({ behavior: 'smooth' });
-            };
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
         });
     </script>
 </body>
