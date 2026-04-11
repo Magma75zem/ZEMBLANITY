@@ -2,9 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Zemblanity Films | Surrealism</title>
+    <title>Zemblanity Films</title>
     <style>
-        /* 1. CARGAMOS TU FUENTE (Asegúrate de que el archivo esté en la misma carpeta) */
         @font-face {
             font-family: 'Hydration';
             src: url('Hydration-nAa7O.ttf') format('truetype');
@@ -13,65 +12,62 @@
         body, html {
             margin: 0; padding: 0;
             width: 100%; height: 100%;
-            /* FONDO BABY BLUE CON LUNARES ROSA CHICLE GIGANTES */
-            background-color: #a0d2eb; 
-            background-image: radial-gradient(#f4cfdf 20px, transparent 20px);
-            background-size: 100px 100px; /* Lunares mucho más grandes y espaciados */
+            /* AZUL CENIZA DESATURADO (Muted Baby Blue) */
+            background-color: #8fa9b8; 
+            /* PUNTOS ROSA VIEJO / NUDE (Menos brillantes) */
+            background-image: radial-gradient(#d4b2b7 25px, transparent 25px);
+            background-size: 120px 120px; /* Puntos gigantes y con aire */
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
             font-family: 'Hydration', sans-serif;
             overflow: hidden;
         }
 
-        /* 2. EL MARCO DEL VÍDEO (Estilo Objeto de Galería) */
         .video-container {
             position: relative;
-            width: 75%;
-            max-width: 850px;
+            width: 70%;
+            max-width: 800px;
             background: #000;
-            border: 25px solid #000; /* Marco masivo */
-            box-shadow: 50px 50px 0px #000; /* Sombra sólida y cruda */
+            border: 18px solid #000;
+            box-shadow: 35px 35px 0px #1a1a1a; /* Sombra oscura pero no negra pura */
             z-index: 1;
         }
 
         video {
             width: 100%;
             display: block;
-            filter: contrast(1.1) saturate(1.2); /* Para que el neón explote */
         }
 
-        /* 3. TIPOGRAFÍA HYDRATION (Sin suavizados, pura fuerza) */
         .main-title {
             position: absolute;
-            font-size: clamp(4rem, 15vw, 12rem);
-            color: #fff;
+            font-size: clamp(4rem, 12vw, 10rem);
+            color: #ffffff;
             text-transform: uppercase;
-            line-height: 0.8;
+            line-height: 0.85;
             z-index: 5;
             pointer-events: none;
-            /* Efecto que invierte los colores al pasar sobre el vídeo */
-            mix-blend-mode: difference; 
+            mix-blend-mode: overlay; /* Más sutil que 'difference', se funde con el fondo */
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -50%) rotate(-4deg);
-            width: 110%;
+            transform: translate(-50%, -50%) rotate(-3deg);
+            width: 100%;
             text-align: center;
-            letter-spacing: -5px;
+            letter-spacing: -2px;
+            opacity: 0.9;
         }
 
-        /* Etiqueta tipo "Toiletpaper Magazine" */
-        .tag {
+        .label {
             position: absolute;
-            bottom: 30px;
-            left: 50px;
-            background: #ff00ff; /* Rosa Neón */
-            color: #fff;
-            padding: 5px 20px;
-            font-size: 1.2rem;
-            transform: rotate(-2deg);
-            box-shadow: 5px 5px 0px #000;
+            bottom: 40px;
+            left: 40px;
+            background: #1a1a1a;
+            color: #8fa9b8;
+            padding: 8px 25px;
+            font-family: Arial, sans-serif; /* Contraste tipográfico */
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
         }
     </style>
 </head>
@@ -85,7 +81,7 @@
         </video>
     </div>
 
-    <div class="tag">UNEXPECTED NARRATIVES</div>
+    <div class="label">SURREALIST NARRATIVES</div>
 
 </body>
 </html>
