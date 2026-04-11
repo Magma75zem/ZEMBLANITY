@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Zemblanity Films</title>
+    <style>
+        @font-face {
+            font-family: 'Hydration';
+            src: url('Hydration-nAa7O.ttf') format('truetype');
+        }
+
+        body {
+            margin: 0;
+            /* Fondo rosa chicle saturado estilo Toiletpaper */
+            background-color: #f4cfdf; 
+            background-image: radial-gradient(rgba(0,0,0,0.15) 3px, transparent 3px);
+            background-size: 50px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .video-frame {
+            position: relative;
+            width: 85%;
+            max-width: 900px;
+            border: 15px solid #000;
+            box-shadow: 40px 40px 0px #000;
+            background: #000;
+        }
+
+        video { width: 100%; display: block; }
+
+        .title {
+            font-family: 'Hydration', sans-serif;
+            font-size: clamp(3rem, 10vw, 9rem);
+            color: #fff;
+            mix-blend-mode: difference;
+            position: absolute;
+            top: 5%;
+            z-index: 2;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">ZEMBLANITY</h1>
+    <div class="video-frame">
+        <video autoplay muted loop playsinline>
+            <source src="zem films long.mov" type="video/quicktime">
+        </video>
+    </div>
+</body>
+</html>
