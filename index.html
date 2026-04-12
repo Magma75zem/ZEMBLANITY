@@ -188,13 +188,78 @@
     </section>
 
     <section id="photos">
-        <h2 class="section-title">Photos</h2>
-        <div class="video-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
-            <div style="aspect-ratio: 1/1; background: #333; border: 5px solid #000;"></div>
-            <div style="aspect-ratio: 1/1; background: #333; border: 5px solid #000;"></div>
-            <div style="aspect-ratio: 1/1; background: #333; border: 5px solid #000;"></div>
+    <h2 class="section-title">Photos</h2>
+    <div class="video-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+        
+        <div class="photo-item">
+            <img src="photo1.jpeg" alt="Zemblanity Photo 1">
         </div>
-    </section>
+
+        <div class="photo-item">
+            <img src="photo2.jpeg" alt="Zemblanity Photo 2">
+        </div>
+
+        <div class="photo-item">
+            <img src="photo3.jpeg" alt="Zemblanity Photo 3">
+        </div>
+
+        <div class="photo-item">
+            <img src="photo4.jpeg" alt="Zemblanity Photo 3">
+        </div>
+
+        <div class="photo-item">
+            <img src="photo5.jpeg" alt="Zemblanity Photo 3">
+        </div>
+
+        <div class="photo-item">
+            <img src="photo6.jpeg" alt="Zemblanity Photo 3">
+        </div>
+
+        <div class="photo-item">
+            <img src="photo7.jpeg" alt="Zemblanity Photo 3">
+        </div>
+
+        <div class="photo-item">
+            <img src="photo8.jpeg" alt="Zemblanity Photo 3">
+        </div>
+
+        <div class="photo-item">
+            <img src="photo9.jpeg" alt="Zemblanity Photo 3">
+        </div>
+
+        <div class="photo-item">
+            <img src="photo10.jpeg" alt="Zemblanity Photo 3">
+        </div>
+
+        <div class="photo-item">
+            <img src="photo3.jpeg" alt="Zemblanity Photo 3">
+        </div>
+        
+    </div>
+</section>
+
+<style>
+    /* Añade este pequeño ajuste en tu sección de <style> para que las fotos queden perfectas */
+    .photo-item {
+        aspect-ratio: 1/1;
+        background: #000;
+        border: 6px solid #000;
+        box-shadow: 15px 15px 0px var(--mostaza); /* Mantiene la coherencia con los videos */
+        overflow: hidden;
+    }
+
+    .photo-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Esto evita que la imagen se estire */
+        filter: grayscale(20%); /* Un toque artístico para que pegue con la web */
+        transition: transform 0.3s ease;
+    }
+
+    .photo-item img:hover {
+        transform: scale(1.05); /* Efecto sutil al pasar el ratón */
+    }
+</style>
 
     <section id="contact">
         <h2 class="section-title">Contact</h2>
